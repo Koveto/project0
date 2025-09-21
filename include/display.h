@@ -1,46 +1,16 @@
-/** @file  display.h
- *
- * @brief Interface for ILI9225 display control.
- *
- * @par
- */
-
-#ifndef DISPLAY_H
-#define DISPLAY_H
-
 #include <stdint.h>
 
-#define DISPLAY_WIDTH    176
-#define DISPLAY_HEIGHT   220
+#define DISPLAY_SPI    spi0
+#define DISPLAY_WIDTH  176
+#define DISPLAY_HEIGHT 220
 
-/**
- * @brief Initialize the ILI9225 display.
- */
+#define DISPLAY_CS     17
+#define DISPLAY_RS     20
+#define DISPLAY_RST    21
+#define DISPLAY_CLK    18
+#define DISPLAY_SDI    19
+#define DISPLAY_LED    22
+
 void display_init(void);
-
-/**
- * @brief Draw a full frame to the display.
- */
-void display_draw_frame(void);
-
-/**
- * @brief Fill the entire framebuffer with a solid color.
- *
- * @param[in] color RGB565 color value to fill the screen with.
- */
-void display_fill_color(uint16_t color);
-
-/**
- * @brief Draw a filled rectangle into the framebuffer.
- *
- * @param[in] x      Top-left x-coordinate.
- * @param[in] y      Top-left y-coordinate.
- * @param[in] width  Width of the rectangle.
- * @param[in] height Height of the rectangle.
- * @param[in] color  RGB565 color to fill.
- */
-void display_draw_rect(int x, int y, int width, int height, uint16_t color);
-
-#endif /* DISPLAY_H */
-
-/*** end of file ***/
+void display_draw_pixel(uint16_t x, uint16_t y, uint16_t color);
+void display_fill_screen(uint16_t color);

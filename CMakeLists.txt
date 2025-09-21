@@ -28,7 +28,6 @@ pico_sdk_init()
 
 file(GLOB SRC_FILES
     "src/*.c"
-    "drivers/*.c"
 )
 
 add_executable(project0 ${SRC_FILES})
@@ -41,7 +40,6 @@ pico_enable_stdio_usb(project0 0)
 
 target_include_directories(project0 PRIVATE
     ${CMAKE_CURRENT_LIST_DIR}/include
-    ${CMAKE_CURRENT_LIST_DIR}/drivers
 )
 
 target_link_libraries(project0
